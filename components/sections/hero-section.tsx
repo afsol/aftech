@@ -1,78 +1,190 @@
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ChevronRight, ShieldCheck, Activity, Cpu } from "lucide-react"
-import Image from "next/image"
+"use client";
+
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ChevronRight, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+const heroSlides = [
+  {
+    id: 1,
+    badge: "CCTV Sales & Installation",
+    title: "High-Definition CCTV Surveillance Systems",
+    subtitle:
+      "Complete sales and professional installation of advanced CCTV ecosystems featuring Hikvision, Dahua, Imou, and Ezviz for absolute property visibility.",
+    image: "/survillance_system.png?height=450&width=600",
+    imageAlt: "CCTV Sales & Installation",
+    floatingCard: {
+      title: "100% Original",
+      text: "Authorized dealer of top global camera brands.",
+    },
+  },
+  {
+    id: 2,
+    badge: "Perimeter Protection",
+    title: "Electric Fencing Solutions",
+    subtitle:
+      "High-voltage security electric fencing utilizing trusted Turagg and Memtex hardware to secure perimeters against unauthorized intrusions.",
+    image: "/electric-fencing.png?height=450&width=600",
+    imageAlt: "Electric Fencing Systems",
+    floatingCard: {
+      title: "Active Deterrence",
+      text: "Maximum perimeter security fortification.",
+    },
+  },
+  {
+    id: 3,
+    badge: "Life Safety & Protection",
+    title: "Fire & Safety Solutions",
+    subtitle:
+      "Comprehensive fire detection panels, smoke sensors, and alarm systems utilizing Awas, Anagni, and Global Fire Equipment for instant emergency response.",
+    image: "/fire_safety.png?height=450&width=600",
+    imageAlt: "Fire & Safety Solutions",
+    floatingCard: {
+      title: "Early Warning",
+      text: "Certified life safety compliance systems.",
+    },
+  },
+  {
+    id: 5,
+    badge: "Secure Access Management",
+    title: "Advanced Access Control",
+    subtitle:
+      "Enterprise-grade access control terminals and security barriers powered by ZKTeco, Dahua, and Hikvision to monitor and restrict entry points.",
+    image: "/advanced_access_control.png?height=450&width=600",
+    imageAlt: "Access Control Systems",
+    floatingCard: {
+      title: "Smart Entry",
+      text: "Secure your corporate workspace efficiently.",
+    },
+  },
+  {
+    id: 6,
+    badge: "Vehicle Security",
+    title: "Automated Barriers",
+    subtitle:
+      "Heavy-duty automated boom barriers by ZKTeco designed for parking lots, gated communities, and commercial vehicle checkpoints.",
+    image: "/Boom_barriers.png?height=450&width=600",
+    imageAlt: "Automated Barriers",
+    floatingCard: {
+      title: "Traffic Control",
+      text: "Smooth and reliable vehicular management.",
+    },
+  },
+];
 
 export default function HeroSection() {
+  const containerRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Automatically maps scroll progress chunks evenly across all 9 slides
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const slideIndex = Math.min(
+      Math.floor(latest * heroSlides.length),
+      heroSlides.length - 1,
+    );
+    setActiveIndex(slideIndex);
+  });
+
+  const currentSlide = heroSlides[activeIndex];
+
   return (
-    <section className="relative bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-24 lg:py-32 overflow-hidden">
-      {/* Premium subtle tech background overlay */}
-      <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px]"></div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Left Side Content Column */}
-          <div className="space-y-8 max-w-2xl">
-            
-            {/* Dynamic, Broad Authority Badge */}
-            <Badge className="bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 border border-blue-500/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full w-fit flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-blue-400" />
-              #1 Enterprise Infrastructure Solutions in Islamabad
-            </Badge>
-            
-            {/* Broad, Awesome Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-              Next-Gen Engineering & Security Infrastructures
-            </h1>
-            
-            {/* Inclusive, High-Value Subtitle Layer */}
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Design, deployment, and operational maintenance frameworks engineered for corporate complexes, critical energy nodes, and smart environments. We deliver integrated high-availability assets across the Capital region.
-            </p>
+    // Set to 1000vh so each of the 9 slides gets ample, smooth scroll duration
+    <div ref={containerRef} className="relative h-[1000vh] bg-slate-950">
+      <div className="sticky top-0 h-screen flex items-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white overflow-hidden">
+        {/* Ambient background lighting */}
+        <div className="absolute top-10 left-10 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px]"></div>
 
-            {/* Strategic Keyword Row for SEO Matrix (Hidden on Mobile for Space) */}
-            <div className="hidden sm:flex flex-wrap gap-x-6 gap-y-2 pt-2 border-t border-slate-800 text-xs text-slate-400 font-medium">
-              <span className="flex items-center gap-1.5"><Cpu className="h-3.5 w-3.5 text-blue-500" /> ALL IP & Analog CCTV</span>
-              <span className="flex items-center gap-1.5"><Activity className="h-3.5 w-3.5 text-blue-500" /> Premium Solar Solutions</span>
-              <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-blue-500" /> Structured Core Networks</span>
+        <div className="container mx-auto px-6 relative z-10 w-full">
+          <div className="grid lg:grid-cols-2 gap-0 lg:gap-16 items-center mt-[100px] sm:mt-0">
+            {/* Left Side: Content Slides with smooth cinematic transition */}
+            <div className="relative min-h-[300px] flex items-center">
+              <motion.div
+                key={currentSlide.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -30 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-6 max-w-2xl w-full"
+              >
+                <Badge className="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full w-fit flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-blue-400" />
+                  {currentSlide.badge}
+                </Badge>
+
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                  {currentSlide.title}
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {currentSlide.subtitle}
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                  <Link href="/quote">
+                    <Button
+                      size="lg"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl h-12 px-7 shadow-lg shadow-blue-600/20 w-fit"
+                    >
+                      Get a Quote <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </div>
+              </motion.div>
             </div>
-            
-            {/* Interactive Call to Action Deck */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl h-14 px-8 shadow-lg shadow-blue-600/20 transition-all duration-300">
-                Explore Core Services
-                <ChevronRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button 
-  size="lg" 
-  variant="outline" 
-  className="bg-black hover:bg-slate-800 text-white hover:text-slate-100 border-black hover:border-slate-800 font-semibold rounded-xl h-14 px-8 transition-colors duration-300"
->
-  Request Engineering Spec
-</Button>
+
+            {/* Right Side: Organic blob shapes with smooth fade & scale transition */}
+            <div className="relative w-full lg:max-w-xl mx-auto h-[320px] sm:h-[380px] lg:h-[420px] flex items-center justify-center">
+              <div className="absolute w-64 h-64 bg-blue-600/30 rounded-[40%_60%_70%_30%/40%_50%_60%_50%] blur-2xl -top-4 right-10 animate-pulse pointer-events-none"></div>
+              <div className="absolute w-72 h-72 bg-emerald-500/20 rounded-[60%_40%_30%_70%/50%_60%_40%_50%] blur-2xl bottom-0 right-0 pointer-events-none"></div>
+              <div className="absolute w-48 h-48 bg-amber-400/20 rounded-[50%_50%_20%_80%/60%_30%_70%_40%] blur-2xl top-1/3 right-1/4 pointer-events-none"></div>
+
+              <motion.div
+                key={`img-${currentSlide.id}`}
+                initial={{ opacity: 0, scale: 0.93 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full h-full flex items-center justify-center md:p-4 sm:p-0"
+              >
+                <Image
+                  src={currentSlide.image}
+                  alt={currentSlide.imageAlt}
+                  width={600}
+                  height={450}
+                  priority
+                  className="object-contain max-h-[320px] sm:max-h-[360px] drop-shadow-2xl z-10"
+                />
+
+                {currentSlide.floatingCard && (
+                  <div className="hidden sm:flex absolute bottom-2 left-2 z-20 bg-slate-950/90 border border-slate-800/80 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-[260px]">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white text-xs shrink-0">
+                      {currentSlide.floatingCard.title.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold text-white">
+                        {currentSlide.floatingCard.title}
+                      </h4>
+                      <p className="text-[11px] text-slate-300 leading-tight">
+                        {currentSlide.floatingCard.text}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
             </div>
           </div>
-          
-          {/* Right Side Visual Block */}
-          <div className="relative w-full lg:max-w-xl mx-auto" data-aos="fade-left">
-            {/* Visual glow accent layer behind image */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000"></div>
-            
-            <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-2xl">
-              <Image
-                src="/hero.png?height=450&width=600"
-                alt="AF Technologies Core Operational Dashboard"
-                width={600}
-                height={450}
-                priority
-                className="rounded-xl object-cover w-full h-auto min-h-[300px]"
-              />
-            </div>
-          </div>
-
         </div>
       </div>
-    </section>
-  )
+    </div>
+  );
 }

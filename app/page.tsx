@@ -21,6 +21,7 @@ import CategoryRow from "@/components/sections/CategoryRow"
 import FeaturedCategories from "@/components/sections/FeaturedCategories"
 import CTA from "@/components/sections/cta"
 import ServicesSection from "@/components/sections/HomeServices"
+import BrandSection from "@/components/sections/BrandSection"
 
 export default function HomePage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -42,26 +43,8 @@ export default function HomePage() {
       {/* Quick Stats */}
       <StatsSection />
       
-      <section id="services" className="py-20">
-        <div className="container px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Professional Services</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From security surveillance to renewable energy solutions, we provide comprehensive installation and
-              maintenance services.
-            </p>
-          </div>
 
             <ServicesSection />
-
-
-          <div className="text-center mt-5">
-            <Button asChild className="w-30 mt-5 bg-blue-600 hover:bg-blue-700">
-              <Link href="/services" className="text-white-700 hover:text-white-600 font-medium transition-colors">Read More</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
 
       {/* Product Categories */}
       <section id="products" className="py-20 bg-gray-50">
@@ -157,7 +140,7 @@ export default function HomePage() {
             </div>
             <div className="relative">
               <Image
-                src="/why-choose.jpg?height=500&width=600"
+                src="/choose af technololgies.png?height=500&width=600"
                 alt="Professional Installation"
                 width={600}
                 height={500}
@@ -167,6 +150,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <BrandSection />
 
       {/* Testimonials */}
       <Testimonials />

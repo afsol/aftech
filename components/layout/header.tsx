@@ -44,12 +44,12 @@ export default function Header() {
               Follow Us:
             </span>
             <div className="flex space-x-2">
-              <Link href="https://www.facebook.com/share/196b1ESQ7y/" className="transition-transform active:scale-95">
+              <a href="https://www.facebook.com/share/196b1ESQ7y/" target="blank" className="transition-transform active:scale-95">
                 <FaFacebookF className="bg-white rounded p-1 text-gray-600 hover:text-blue-600 h-5 w-5" />
-              </Link>
-              <Link href="https://www.instagram.com/aftechnologies2023?utm_source=qr&igsh=MXBna2xkeDJvbzVxZQ==" className="transition-transform active:scale-95">
+              </a>
+              <a href="https://www.instagram.com/aftechnologies2023?utm_source=qr&igsh=MXBna2xkeDJvbzVxZQ==" target="blank" className="transition-transform active:scale-95">
                 <FaInstagram className="bg-white rounded p-1 text-gray-600 hover:text-pink-500 h-5 w-5" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -92,9 +92,7 @@ export default function Header() {
               <Button variant="ghost" size="icon" className="hidden md:flex">
                 <Search className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="hidden md:flex">
-                <ShoppingCart className="h-5 w-5" />
-              </Button>
+              
               <Link href="/quote" passHref>
                 <Button className="hidden md:flex bg-blue-600 hover:bg-blue-700">
                   Get Quote

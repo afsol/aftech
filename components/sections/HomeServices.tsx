@@ -1,28 +1,25 @@
+
 "use client";
 
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import * as LucideIcons from "lucide-react";
+import Link from "next/link";
 
+const FALLBACK_IMAGE =
+  "https://admin.aftechnologies.pk/assets/adminassests/images/image-not-found.webp";
+  
 type Service = {
   id: number;
-  icon_name: keyof typeof LucideIcons;
-  icon_color: string;
-  short_discription: string | null;
-  tag_line: string;
   heading: string;
+  tag_line: string;
+  short_discription: string | null;
+  image?: string | null;
+  image_url?: string | null;
 };
 
 export default function HomeServices() {
   const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState<boolean>(true); // 👈 Added loading state
+  const [loading, setLoading] = useState<boolean>(true);
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
@@ -33,119 +30,140 @@ export default function HomeServices() {
         },
       })
       .then((res) => {
-        setServices(res.data.data);
-        setLoading(false); // 👈 Turn off loading when data arrives
+        setServices(res.data.data || []);
       })
       .catch((err) => {
-        console.error("API error:", err);
-        setLoading(false); // 👈 Turn off loading even if it fails
+        console.error("Services API error:", err);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
-  // 💡 Show loading state while data is being fetched
+  // Loading skeleton
   if (loading) {
     return (
-      <div className="grid md:grid-cols-2 gap-8">
-        {[1, 2].map((n) => (
-          <div
-            key={n}
-            className="h-64 rounded-xl border border-gray-200 bg-gray-50 animate-pulse p-6 flex flex-col justify-between"
-          >
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gray-200 rounded-lg" />
-              <div className="space-y-2 flex-1">
-                <div className="h-5 bg-gray-200 rounded w-1/2" />
-                <div className="h-4 bg-gray-200 rounded w-3/4" />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="h-4 bg-gray-200 rounded w-full" />
-              <div className="h-4 bg-gray-200 rounded w-5/6" />
-            </div>
+      <section className="py-20 bg-[#f5f5f5]">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="animate-pulse space-y-5">
+            <div className="h-4 w-24 bg-gray-300 rounded" />
+            <div className="h-12 w-3/4 bg-gray-300 rounded" />
+            <div className="h-4 w-full bg-gray-300 rounded" />
+            <div className="h-4 w-5/6 bg-gray-300 rounded" />
           </div>
-        ))}
-      </div>
+
+          <div className="grid grid-cols-2 gap-5">
+            {[1, 2, 3, 4].map((item) => (
+              <div
+                key={item}
+                className="h-64 bg-gray-300 rounded-lg animate-pulse"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
     );
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
-      {services.map((service) => {
-        const Icon =
-          LucideIcons[service.icon_name as keyof typeof LucideIcons] ||
-          LucideIcons.CircleHelp;
-        const color = service.icon_color || "#2196F3";
-        const isHovered = hovered === service.id;
+    <section className="py-20 md:py-28 bg-[#f5f5f5]">
+      <div className="max-w-7xl mx-auto px-6">
 
-        return (
-          <Card
-            key={service.id}
-            onMouseEnter={() => setHovered(service.id)}
-            onMouseLeave={() => setHovered(null)}
-            className="transition-all duration-300 border-l-4 bg-white"
-            style={{ borderLeftColor: color }}
-          >
-            <CardHeader>
-              <div className="flex items-center space-x-4">
-                <div
-                  className="p-3 rounded-lg transition-colors"
-                  style={{
-                    backgroundColor: isHovered ? color : `${color}20`,
-                  }}
-                >
-                  <Icon
-                    className="h-8 w-8 transition-colors"
-                    style={{
-                      color: isHovered ? "#ffffff" : color,
-                    }}
-                  />
-                </div>
-                <div>
-                  <CardTitle className="text-xl font-sans">{service.heading}</CardTitle>
-                  <CardDescription className="font-sans">{service.tag_line}</CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <style>
-                {`
-                  .service-content-${service.id} ul {
-                    list-style-type: disc !important;
-                    margin-left: 1.25rem !important;
-                    padding-left: 0 !important;
-                  }
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                  .service-content-${service.id} li::marker {
-                    color: ${color} !important;
-                    font-size: 1.25rem !important;
-                  }
+          {/* LEFT CONTENT */}
+          <div className="lg:col-span-5">
 
-                  .service-content-${service.id}, 
-                  .service-content-${service.id} *, 
-                  .service-content-${service.id} p, 
-                  .service-content-${service.id} span, 
-                  .service-content-${service.id} li {
-                    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
-                    font-size: 0.875rem !important;
-                    color: #4B5563 !important;
-                    line-height: 1.625 !important;
-                  }
+            <span className="text-sm font-semibold tracking-[5px] text-gray-700 uppercase">
+              Service
+            </span>
 
-                  .service-content-${service.id} li {
-                    margin-bottom: 0.5rem !important;
-                  }
-                `}
-              </style>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mt-3 mb-5">
+              Need Amazing
+              <br />
+              Services?
+            </h2>
 
-              <div
-                className={`leading-relaxed service-content-${service.id}`}
-                dangerouslySetInnerHTML={{ __html: service.short_discription || "" }}
-              />
-            </CardContent>
-          </Card>
-        );
-      })}
-    </div>
+            <p className="text-gray-600 text-sm md:text-base leading-7 mb-7">
+              Discover our professional services designed to provide
+              reliable, innovative and effective solutions for your
+              business. We focus on quality, performance and customer
+              satisfaction.
+            </p>
+
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center px-9 py-3
+              bg-blue-600 hover:bg-blue-700 text-white font-semibold
+              tracking-wider text-sm transition-all duration-300 rounded-sm"
+            >
+              LEARN MORE
+            </Link>
+
+          </div>
+
+          {/* RIGHT SERVICES IMAGES */}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-2 gap-0 md:gap-6">
+
+              {services.slice(0, 4).map((service, index) => {
+                const isHovered = hovered === service.id;
+                const image = service.image_url || service.image || "";
+
+                return (
+                  <a
+                    href="#"
+                    key={service.id}
+                    onMouseEnter={() => setHovered(service.id)}
+                    onMouseLeave={() => setHovered(null)}
+                    className={`
+                      group relative block overflow-hidden
+                      rounded-lg bg-gray-200 shadow-lg
+                      aspect-[4/4.5]
+                      ${index % 2 === 0 ? "sm:translate-y-0" : "sm:translate-y-10"}
+                    `}
+                  >
+                    {image && (
+                      <img
+                        src={image}
+                        alt={service.heading}
+                        className="absolute inset-0 w-full h-full object-contian
+                        transition-transform duration-700 group-hover:scale-110"
+                      />
+                    )}
+
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t
+                      from-black/80 via-black/20 to-transparent
+                      transition-opacity duration-500
+                      ${isHovered ? "opacity-100" : "opacity-0"}`}
+                    />
+
+                    <div
+                      className={`absolute bottom-0 left-0 right-0 p-6
+                      transition-all duration-500
+                      ${isHovered
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 translate-y-5"}`}
+                    >
+                      <h3 className="text-white text-xl md:text-2xl font-bold">
+                        {service.heading}
+                      </h3>
+
+                      <p className="text-white/80 text-sm mt-2">
+                        {service.tag_line}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
   );
 }
-

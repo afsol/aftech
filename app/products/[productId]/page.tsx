@@ -120,48 +120,37 @@ export default async function ProductPage({
                   
                 </div>
               </div>
-
-              {/* Bottom Section: Full Specifications / Long Description */}
-              <div className="mt-10 border-t pt-10 pb-20">
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">Specifications</h2>
-                <div 
-                  style={{ 
-                    height: 'auto', 
-                    maxHeight: 'none', 
-                    overflow: 'auto',
-                  }}
-                  className={`
-                    scrollspy-right-box 
-                    spec-table-container 
-                    product-content-${product.id} 
-                    w-full
-                    
-                    /* 🎨 Global Typography Overrides */
-                    [&_*]:!font-['Inter',_sans-serif] 
-                    [&_*]:!text-[12px] 
-                    [&_*]:!leading-relaxed
-                    
-                    /* 🧼 Height & Spacing Reset Engine */
-                    [&_*]:!h-auto
-                    [&_br+br]:hidden 
-                    [&_p:empty]:hidden 
-                    
-                    /* 🚨 NEW: Collapses all trailing margin/padding spacing from last elements */
-                    flex flex-col
-                    [&>*:last-child]:!mb-0
-                    [&>*:last-child]:!pb-0
-                    
-                    /* 📐 Clean layout spacing */
-                    [&_p]:mb-3
-                  `} 
-                  /* 🚨 NEW: Uses a JavaScript regex replace to strip trailing breaks and empty paragraph codes from the DB string before rendering */
-                  dangerouslySetInnerHTML={{ 
-                    __html: (product.long_description || "")
-                      .replace(/(<br\s*\/?>|\s|&nbsp;|<\/?p>\s*<\/?p>)+$/, "") 
-                  }}
-                />
-              </div>
               
+<div className="mt-10 border-t pt-10 pb-20">
+    <h2 className="text-2xl font-bold text-gray-800 mb-6">
+        Specifications
+    </h2>
+
+    <div
+        style={{
+            height: "auto",
+            maxHeight: "none",
+            overflow: "visible",
+        }}
+        className={`scrollspy-right-box spec-table-container product-content-${product.id}
+w-full [&_*]:!font-['Inter',_sans-serif] [&_*]:!text-[12px]
+[&_*]:!leading-normal [&_*]:!h-auto
+[&_p]:!my-1 [&_p]:!py-0
+[&_br]:!hidden
+[&_table]:!my-0
+[&_td]:!py-1
+[&_th]:!py-1
+[&_p:empty]:hidden`}
+dangerouslySetInnerHTML={{
+    __html: (product.long_description || "")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/[ \t]+/g, " ")
+        .replace(/(<br\s*\/?>\s*)+$/gi, "")
+        .replace(/^\s+|\s+$/g, "")
+}}
+    />
+</div>
+
             </div>
           </main>
         </div>
