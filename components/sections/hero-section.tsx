@@ -15,7 +15,7 @@ const heroSlides = [
     title: "High-Definition CCTV Surveillance Systems",
     subtitle:
       "Complete sales and professional installation of advanced CCTV ecosystems featuring Hikvision, Dahua, Imou, and Ezviz for absolute property visibility.",
-    image: "/survillance_system.png?height=450&width=600",
+    image: "/survillance_system.webp?height=450&width=600",
     imageAlt: "CCTV Sales & Installation",
     floatingCard: {
       title: "100% Original",
@@ -28,7 +28,7 @@ const heroSlides = [
     title: "Electric Fencing Solutions",
     subtitle:
       "High-voltage security electric fencing utilizing trusted Turagg and Memtex hardware to secure perimeters against unauthorized intrusions.",
-    image: "/electric-fencing.png?height=450&width=600",
+    image: "/electric-fencing.webp?height=450&width=600",
     imageAlt: "Electric Fencing Systems",
     floatingCard: {
       title: "Active Deterrence",
@@ -41,7 +41,7 @@ const heroSlides = [
     title: "Fire & Safety Solutions",
     subtitle:
       "Comprehensive fire detection panels, smoke sensors, and alarm systems utilizing Awas, Anagni, and Global Fire Equipment for instant emergency response.",
-    image: "/fire_safety.png?height=450&width=600",
+    image: "/fire_safety.webp?height=450&width=600",
     imageAlt: "Fire & Safety Solutions",
     floatingCard: {
       title: "Early Warning",
@@ -54,7 +54,7 @@ const heroSlides = [
     title: "Advanced Access Control",
     subtitle:
       "Enterprise-grade access control terminals and security barriers powered by ZKTeco, Dahua, and Hikvision to monitor and restrict entry points.",
-    image: "/advanced_access_control.png?height=450&width=600",
+    image: "/advanced_access_control.webp?height=450&width=600",
     imageAlt: "Access Control Systems",
     floatingCard: {
       title: "Smart Entry",
@@ -67,7 +67,7 @@ const heroSlides = [
     title: "Automated Barriers",
     subtitle:
       "Heavy-duty automated boom barriers by ZKTeco designed for parking lots, gated communities, and commercial vehicle checkpoints.",
-    image: "/Boom_barriers.png?height=450&width=600",
+    image: "/Boom_barriers.webp?height=450&width=600",
     imageAlt: "Automated Barriers",
     floatingCard: {
       title: "Traffic Control",

@@ -140,7 +140,7 @@ export default function HomePage() {
             </div>
             <div className="relative">
               <Image
-                src="/choose af technololgies.png?height=500&width=600"
+                src="/choose af technololgies.webp?height=500&width=600"
                 alt="Professional Installation"
                 width={600}
                 height={500}

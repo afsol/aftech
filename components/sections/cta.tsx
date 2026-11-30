@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Mail, Phone } from "lucide-react"
+import Link from "next/link"
 
 export default function CTA() {
   return (
@@ -15,14 +16,13 @@ export default function CTA() {
               <Phone className="mr-2 h-5 w-5" />
               <a href="tel:+923360518240">Call Now: +92-336-05-18-240</a>
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-blue-800 bg-transparent"
+            <Link
+              href="/quote"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-blue-800 hover:shadow-lg active:scale-95"
             >
-              <Mail className="mr-2 h-5 w-5" />
+              <Mail className="h-5 w-5" />
               Get Free Quote
-            </Button>
+            </Link>
           </div>
         </div>
       </section>

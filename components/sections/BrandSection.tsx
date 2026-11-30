@@ -1,18 +1,18 @@
 import Image from "next/image";
 
 const logos = [
-  { name: "Hikvision", src: "/hikvision.png", className: "hikvision" },
-  { name: "Dahua", src: "/dahua.png", className: "dahua" },
-  { name: "IMOU", src: "/imou.png", className: "imou" },
-  { name: "EZVIZ", src: "/Ezviz.png", className: "ezviz" },
-  { name: "UNV", src: "/uniview.png", className: "unv" },
-  { name: "AMT", src: "/AMT.png", className: "amt" },
-  { name: "ZKTeco", src: "/zkteco.png", className: "zkteco" },
-  { name: "Tiandy", src: "/tinady.png", className: "tiandy" },
-  { name: "Tenda", src: "/Tenda.png", className: "tenda" },
-  { name: "NEMTEK", src: "/nemtck.png", className: "nemtek" },
-  { name: "MERCUSYS", src: "/Mercusys.png", className: "mercusys" },
-  { name: "Ruijie", src: "/ruijie.png", className: "ruijie" },
+  { name: "Hikvision", src: "/hikvision.webp", className: "hikvision" },
+  { name: "IMOU", src: "/IMOU.webp", className: "imou" },
+  { name: "Dahua", src: "/dahua.webp", className: "dahua" },
+  { name: "EZVIZ", src: "/Ezviz.webp", className: "ezviz" },
+  { name: "UNV", src: "/uniview.webp", className: "unv" },
+  { name: "AMT", src: "/AMT.webp", className: "amt" },
+  { name: "ZKTeco", src: "/zkteco.webp", className: "zkteco" },
+  { name: "Tiandy", src: "/tinady.webp", className: "tiandy" },
+  { name: "Tenda", src: "/Tenda.webp", className: "tenda" },
+  { name: "NEMTEK", src: "/nemtck.webp", className: "nemtek" },
+  { name: "MERCUSYS", src: "/Mercusys.webp", className: "mercusys" },
+  { name: "Ruijie", src: "/ruijie.webp", className: "ruijie" },
 ];
 
 export default function BrandSection() {

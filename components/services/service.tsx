@@ -90,6 +90,7 @@ export default function ServicesHero() {
                     transition-transform duration-700
                     group-hover:scale-110"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08142F]/90 via-[#102044]/30 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* DARK GRADIENT OVERLAY */}
                   <div
