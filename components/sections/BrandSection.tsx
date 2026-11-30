@@ -19,7 +19,7 @@ export default function BrandSection() {
   return (
     <section className="brand-section py-0">
       <div className="brand-title">
-        <h2>Our Trusted Brand</h2>
+        <h2>Trusted Security, Networking &amp; Solar Brands</h2>
       </div>
 
       <div className="brand-container">
@@ -27,7 +27,7 @@ export default function BrandSection() {
           <div key={logo.name} className={`brand-logo ${logo.className}`}>
             <Image
               src={logo.src}
-              alt={logo.name}
+              alt={`${logo.name} technology brand logo`}
               fill
               sizes="(max-width: 480px) 42vw, (max-width: 767px) 40vw, 25vw"
               style={{ objectFit: "contain" }}
@@ -36,11 +36,11 @@ export default function BrandSection() {
         ))}
 
         <div className="brand-center-content">
-          <h2>
+          <h3>
             AUTHORIZED DISTRIBUTOR OF
             <br />
             ALL INDUSTRY LEADING BRANDS
-          </h2>
+          </h3>
         </div>
       </div>
 
@@ -135,7 +135,7 @@ export default function BrandSection() {
           z-index: 2;
         }
 
-        .brand-center-content h2 {
+        .brand-center-content h3 {
           margin: 0;
           font-size: clamp(17px, 2.1vw, 30px);
           font-weight: 400;
@@ -190,7 +190,7 @@ export default function BrandSection() {
             width: 48%;
           }
 
-          .brand-center-content h2 {
+          .brand-center-content h3 {
             font-size: clamp(15px, 2vw, 22px);
             white-space: normal;
           }
@@ -319,7 +319,7 @@ export default function BrandSection() {
             text-align: center;
           }
 
-          .brand-section .brand-center-content h2 {
+          .brand-section .brand-center-content h3 {
             font-size: clamp(15px, 4vw, 20px) !important;
             line-height: 1.5 !important;
             white-space: normal !important;
@@ -419,7 +419,7 @@ export default function BrandSection() {
             text-align: center !important;
           }
 
-          .brand-section .brand-center-content h2 {
+          .brand-section .brand-center-content h3 {
             font-size: clamp(13px, 3.5vw, 17px) !important;
             line-height: 1.45 !important;
 
@@ -470,7 +470,7 @@ export default function BrandSection() {
             width: 60% !important;
           }
 
-          .brand-section .brand-center-content h2 {
+          .brand-section .brand-center-content h3 {
             font-size: 13px !important;
           }
         }

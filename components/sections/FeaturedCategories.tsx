@@ -3,13 +3,20 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "@/utils/axios";
 import { Card, CardContent } from "@/components/ui/card";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const FALLBACK_IMAGE =
   "https://admin.aftechnologies.pk/assets/adminassests/images/image-not-found.webp";
 
+type Category = {
+  id: number | string;
+  title?: string | null;
+  image_url?: string | null;
+  color_code?: string | null;
+};
+
 // ─── SUB-COMPONENT: INDIVIDUAL CATEGORY CARD ──────────────────────────────────
-function CategoryCard({ category, onClick }) {
+function CategoryCard({ category }: { category: Category }) {
   let initialSrc = category.image_url || FALLBACK_IMAGE;
   if (initialSrc.includes("https://aftechnologies.pk/storage")) {
     initialSrc = initialSrc.replace(
@@ -32,42 +39,44 @@ function CategoryCard({ category, onClick }) {
 
   return (
     // 💡 Added shrink-0 and specific column sizing logic for the slider engine
-    <Card
-      onClick={onClick}
-      className="text-center hover:shadow-lg hover:border-slate-200 transition-all duration-300 cursor-pointer group rounded-2xl border border-slate-100/80 bg-white overflow-hidden w-[calc(50vw-24px)] md:w-[calc(33.33vw-24px)] lg:w-[calc(20vw-24px)] shrink-0 mx-3"
+    <Link
+      href={`/products?categories=${category.id}`}
+      aria-label={`Browse ${category.title || "product"} products`}
+      className="block shrink-0 mx-3"
     >
-      <CardContent className="p-6 flex flex-col items-center justify-center">
-        <div
-          style={inlineStyle}
-          className={`${bgClassName} relative aspect-square w-24 h-24 mb-4 rounded-full border p-3 flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105 duration-300`}
-        >
-          <Image
-            src={imgSrc}
-            alt={category.title || "Category"}
-            fill
-            sizes="(max-width: 768px) 50vw, 20vw"
-            className="object-contain p-1"
-            onError={() => {
-              if (imgSrc !== FALLBACK_IMAGE) {
-                setImgSrc(FALLBACK_IMAGE);
-              }
-            }}
-          />
-        </div>
+      <Card className="text-center hover:shadow-lg hover:border-slate-200 transition-all duration-300 cursor-pointer group rounded-2xl border border-slate-100/80 bg-white overflow-hidden w-[calc(50vw-24px)] md:w-[calc(33.33vw-24px)] lg:w-[calc(20vw-24px)]">
+        <CardContent className="p-6 flex flex-col items-center justify-center">
+          <div
+            style={inlineStyle}
+            className={`${bgClassName} relative aspect-square w-24 h-24 mb-4 rounded-full border p-3 flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105 duration-300`}
+          >
+            <Image
+              src={imgSrc}
+              alt={`${category.title || "Product"} category`}
+              fill
+              sizes="(max-width: 768px) 50vw, 20vw"
+              className="object-contain p-1"
+              onError={() => {
+                if (imgSrc !== FALLBACK_IMAGE) {
+                  setImgSrc(FALLBACK_IMAGE);
+                }
+              }}
+            />
+          </div>
 
-        <h3 className="font-bold text-slate-800 line-clamp-2 capitalize text-sm tracking-tight px-1 group-hover:text-blue-600 transition-colors w-full">
-          {category.title ? category.title.toLowerCase() : ""}
-        </h3>
-      </CardContent>
-    </Card>
+          <h3 className="font-bold text-slate-800 line-clamp-2 capitalize text-sm tracking-tight px-1 group-hover:text-blue-600 transition-colors w-full">
+            {category.title ? category.title.toLowerCase() : ""}
+          </h3>
+        </CardContent>
+      </Card>
+    </Link>
   );
 }
 
 // ─── MAIN COMPONENT: AUTOMATIC INFINITE SLIDER ─────────────────────────────────
 export default function FeaturedCategories() {
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
   useEffect(() => {
     axios
@@ -110,7 +119,10 @@ export default function FeaturedCategories() {
   const duplicatedCategories = [...categories, ...categories, ...categories];
 
   return (
-    <div className="w-full overflow-hidden relative py-4 mask-gradient">
+    <section
+      aria-label="Featured product categories"
+      className="w-full overflow-hidden relative py-4 mask-gradient"
+    >
       {/* Inject custom infinite scroll CSS values right into Tailwind container space */}
       <style>
         {`
@@ -139,10 +151,9 @@ export default function FeaturedCategories() {
           <CategoryCard
             key={`${category.id}-${index}`}
             category={category}
-            onClick={() => router.push(`/products?categories=${category.id}`)}
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

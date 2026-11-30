@@ -2,6 +2,16 @@ import Footer from "@/components/layout/footer"
 import Header from "@/components/layout/header"
 import CTA from "@/components/sections/cta"
 import ServicesHero from "@/components/services/service"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Security, Networking & Solar Services",
+  description:
+    "Explore professional CCTV, security, networking and solar installation services from AF Technologies in Islamabad.",
+  alternates: {
+    canonical: "/services",
+  },
+}
 
 export default function ServicesPage() {
   return (

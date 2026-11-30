@@ -5,6 +5,16 @@ import Footer from "@/components/layout/footer"
 import Header from "@/components/layout/header"
 import CTA from "@/components/sections/cta"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Contact AF Technologies in Islamabad for expert advice, consultations and quotes on CCTV, security, networking and solar solutions.",
+  alternates: {
+    canonical: "/contact",
+  },
+}
 
 export default function ContactPage() {
   return (
@@ -213,7 +223,7 @@ export default function ContactPage() {
       <div className="container px-4 py-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact Us</h1>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Get in touch with our experts for free consultation and quotes on CCTV and Solar installations
           </p>

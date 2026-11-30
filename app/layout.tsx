@@ -8,12 +8,21 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "AF TECHNOLOGIES Technologies - CCTV & Solar Installation Services Islamabad",
+  metadataBase: new URL("https://aftechnologies.pk"),
+  title: {
+    default: "AF Technologies | CCTV, Security & Solar Solutions in Islamabad",
+    template: "%s | AF Technologies",
+  },
   description:
-    "Professional CCTV and Solar installation services in Islamabad. Best security cameras, solar panels, and renewable energy solutions with expert installation.",
-  keywords:
-    "CCTV installation Islamabad, Solar panels Pakistan, Security cameras, Solar energy systems, AF TECHNOLOGIES Technologies",
-    generator: 'v0.dev'
+    "Explore CCTV, security, networking and solar products and professional installation services from AF Technologies in Islamabad.",
+  verification: {
+    google: "e8R6VLpH2bT7Af9xN9Sz_V-6_KPjZosOox1pGNmtpCk",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "AF Technologies",
+    locale: "en_PK",
+  },
 }
 
 export default function RootLayout({

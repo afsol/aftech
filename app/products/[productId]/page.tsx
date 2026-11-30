@@ -2,6 +2,56 @@ import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
 import PricingAlert from "@/components/sections/PriceAlert";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { toMetaDescription } from "@/lib/seo";
+
+type Product = {
+  id: number | string;
+  name: string;
+  image_url?: string | null;
+  sku?: string | null;
+  brand_id?: number | string | null;
+  product_category_id?: number | string | null;
+  tags?: string | null;
+  short_discription?: string | null;
+  long_description?: string | null;
+};
+
+async function getProduct(productId: string): Promise<Product | null> {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`,
+    {
+      headers: {
+        "X-API-KEY": process.env.NEXT_PUBLIC_X_API_KEY || "",
+      },
+      cache: "no-store",
+    },
+  );
+
+  if (!res.ok) return null;
+
+  const product = await res.json();
+  return product?.id ? product : null;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { productId: string };
+}): Promise<Metadata> {
+  const product = await getProduct(params.productId);
+  const description =
+    toMetaDescription(product?.short_discription || product?.long_description) ||
+    `View product details and availability for ${product?.name || "this product"} from AF Technologies.`;
+
+  return {
+    title: product?.name || "Product",
+    description,
+    alternates: {
+      canonical: `/products/${params.productId}`,
+    },
+  };
+}
 
 export default async function ProductPage({
   params,
@@ -9,20 +59,8 @@ export default async function ProductPage({
   params: { productId: string };
 }) {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/products/${params.productId}`,
-      {
-        headers: {
-          "X-API-KEY": process.env.NEXT_PUBLIC_X_API_KEY || "",
-        },
-        cache: "no-store",
-      },
-    );
-
-    if (!res.ok) return notFound();
-
-    const product = await res.json();
-    if (!product?.id) return notFound();
+    const product = await getProduct(params.productId);
+    if (!product) return notFound();
 
     return (
       <>
