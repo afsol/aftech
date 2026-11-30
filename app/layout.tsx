@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   verification: {
     google: "e8R6VLpH2bT7Af9xN9Sz_V-6_KPjZosOox1pGNmtpCk",
   },
+  icons: {
+    icon: "/af-logo-12.png",
+  },
   openGraph: {
     type: "website",
     siteName: "AF Technologies",
