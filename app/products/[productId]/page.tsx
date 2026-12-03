@@ -159,35 +159,36 @@ export default async function ProductPage({
                 </div>
               </div>
               
-<div className="mt-10 border-t pt-10 pb-20">
-    <h2 className="text-2xl font-bold text-gray-800 mb-6">
-        Specifications
-    </h2>
+              <div className="mt-10 border-t pt-10 pb-20">
+                  <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                      Specifications
+                  </h2>
 
-    <div
-        style={{
-            height: "auto",
-            maxHeight: "none",
-            overflow: "visible",
-        }}
-        className={`scrollspy-right-box spec-table-container product-content-${product.id}
-w-full [&_*]:!font-['Inter',_sans-serif] [&_*]:!text-[12px]
-[&_*]:!leading-normal [&_*]:!h-auto
-[&_p]:!my-1 [&_p]:!py-0
-[&_br]:!hidden
-[&_table]:!my-0
-[&_td]:!py-1
-[&_th]:!py-1
-[&_p:empty]:hidden`}
-dangerouslySetInnerHTML={{
-    __html: (product.long_description || "")
-        .replace(/&nbsp;/gi, " ")
-        .replace(/[ \t]+/g, " ")
-        .replace(/(<br\s*\/?>\s*)+$/gi, "")
-        .replace(/^\s+|\s+$/g, "")
-}}
-    />
-</div>
+                  <div
+                    style={{
+                        height: "auto",
+                        maxHeight: "none",
+                        overflowY: "auto",
+                        overflowX: "hidden",
+                    }}
+                    className={`scrollspy-right-box spec-table-container product-content-${product.id}
+                      w-full [&_*]:!font-['Inter',_sans-serif] [&_*]:!text-[12px]
+                      [&_*]:!leading-normal [&_*]:!h-auto
+                      [&_p]:!my-1 [&_p]:!py-0
+                      [&_br]:!hidden
+                      [&_table]:!my-0
+                      [&_td]:!py-1
+                      [&_th]:!py-1
+                      [&_p:empty]:hidden`}
+                      dangerouslySetInnerHTML={{
+                          __html: (product.long_description || "")
+                              .replace(/&nbsp;/gi, " ")
+                              .replace(/[ \t]+/g, " ")
+                              .replace(/(<br\s*\/?>\s*)+$/gi, "")
+                              .replace(/^\s+|\s+$/g, "")
+                      }}
+                  />
+                </div>
 
             </div>
           </main>
