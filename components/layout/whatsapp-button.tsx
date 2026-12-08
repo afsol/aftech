@@ -1,15 +1,28 @@
-import { FaWhatsapp } from "react-icons/fa"
+import { FaFacebookF, FaWhatsapp } from "react-icons/fa"
 
 export default function WhatsAppButton() {
   return (
-    <a
-      href="https://wa.me/923360518240"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 hover:bg-[#20BA5A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
-    >
-      <FaWhatsapp aria-hidden="true" className="h-8 w-8" />
-    </a>
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+      <a
+        href="https://www.facebook.com/share/1A2pBPHeT3/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Connect with us on Facebook"
+        className="flex h-12 items-center gap-3 rounded-full bg-[#1877F2] px-4 font-medium text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
+      >
+        <FaFacebookF aria-hidden="true" className="h-5 w-5" />
+        <span>Facebook</span>
+      </a>
+      <a
+        href="https://wa.me/923360518240"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="flex h-12 items-center gap-3 rounded-full bg-[#25D366] px-4 font-medium text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+      >
+        <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
+        <span>WhatsApp</span>
+      </a>
+    </div>
   )
 }
