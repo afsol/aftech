@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { toMetaDescription } from "@/lib/seo";
 
 type Service = {
+  id?: number | string;
+  slug?: string | null;
   heading?: string;
   title?: string;
   tag_line?: string | null;
@@ -11,20 +13,52 @@ type Service = {
 };
 
 async function getService(slug: string): Promise<Service | null> {
+  const headers = {
+    "X-API-KEY": process.env.NEXT_PUBLIC_X_API_KEY || "",
+  };
+
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/services/${slug}`,
-    {
-      headers: {
-        "X-API-KEY": process.env.NEXT_PUBLIC_X_API_KEY || "",
-      },
-      cache: "no-store",
-    },
+    { headers, cache: "no-store" },
   );
 
-  if (!res.ok) return null;
+  if (res.ok) {
+    const service = await res.json();
+    if (service?.heading || service?.title) return service;
+  }
 
-  const service = await res.json();
-  return service?.heading || service?.title ? service : null;
+  const listingRes = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/services`,
+    { headers, cache: "no-store" },
+  );
+
+  if (!listingRes.ok) return null;
+
+  const listing = await listingRes.json();
+  const items = Array.isArray(listing)
+    ? listing
+    : Array.isArray(listing?.data)
+      ? listing.data
+      : [];
+
+  return (
+    items.find((item: Service) => {
+      const headingOrTitle = item.heading || item.title;
+      const generatedSlug =
+        typeof headingOrTitle === "string"
+          ? headingOrTitle
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "")
+          : "";
+
+      return (
+        String(item.id) === slug ||
+        item.slug === slug ||
+        generatedSlug === slug
+      );
+    }) || null
+  );
 }
 
 export async function generateMetadata({

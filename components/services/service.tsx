@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Link from "next/link";
 
 type Service = {
   id: number;
@@ -73,8 +74,9 @@ export default function ServicesHero() {
               const image = service.image_url || service.image || FALLBACK_IMAGE;
 
               return (
-                <div
+                <Link
                   key={service.id}
+                  href={`/services/${service.id}`}
                   onMouseEnter={() => setHovered(service.id)}
                   onMouseLeave={() => setHovered(null)}
                   className="group relative overflow-hidden rounded-lg bg-gray-200 shadow-md aspect-[4/4.5] cursor-pointer"
@@ -123,7 +125,7 @@ export default function ServicesHero() {
                       {service.tag_line}
                     </p>
                   </div>
-                </div>
+                </Link>
               );
             })}
 

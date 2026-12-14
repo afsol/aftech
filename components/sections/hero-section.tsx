@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -77,28 +77,69 @@ const heroSlides = [
 ];
 
 export default function HeroSection() {
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
+  const wheelLockedRef = useRef(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  // Automatically maps scroll progress chunks evenly across all 9 slides
+  // Maps scroll progress evenly across all slides.
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const slideIndex = Math.min(
       Math.floor(latest * heroSlides.length),
       heroSlides.length - 1,
     );
+    activeIndexRef.current = slideIndex;
     setActiveIndex(slideIndex);
   });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let unlockTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.deltaY === 0) return;
+
+      const direction = event.deltaY > 0 ? 1 : -1;
+      const nextIndex = activeIndexRef.current + direction;
+
+      if (nextIndex < 0 || nextIndex >= heroSlides.length) return;
+
+      event.preventDefault();
+      if (wheelLockedRef.current) return;
+
+      wheelLockedRef.current = true;
+      const containerTop = window.scrollY + container.getBoundingClientRect().top;
+      const scrollDistance = container.offsetHeight - window.innerHeight;
+      const targetProgress = (nextIndex + 0.5) / heroSlides.length;
+
+      window.scrollTo({
+        top: containerTop + scrollDistance * targetProgress,
+        behavior: "smooth",
+      });
+
+      unlockTimer = setTimeout(() => {
+        wheelLockedRef.current = false;
+      }, 600);
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      if (unlockTimer) clearTimeout(unlockTimer);
+    };
+  }, []);
 
   const currentSlide = heroSlides[activeIndex];
 
   return (
-    // Set to 1000vh so each of the 9 slides gets ample, smooth scroll duration
-    <div ref={containerRef} className="relative h-[1000vh] bg-slate-950">
+    <div ref={containerRef} className="relative h-[500vh] bg-slate-950">
       <div className="sticky top-0 h-screen flex items-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white overflow-hidden">
         {/* Ambient background lighting */}
         <div className="absolute top-10 left-10 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -118,7 +159,6 @@ export default function HeroSection() {
                 className="space-y-6 max-w-2xl w-full"
               >
                 <Badge className="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full w-fit flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-blue-400" />
                   {currentSlide.badge}
                 </Badge>
 

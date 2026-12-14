@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { FaCommentDots, FaFacebookF, FaWhatsapp } from "react-icons/fa"
-import Script from "next/script"
-import { useState } from "react"
+import { FaCommentDots, FaFacebookF, FaWhatsapp } from "react-icons/fa";
+import Script from "next/script";
+import { useState } from "react";
 
 export default function WhatsAppButton() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <div className="fixed bottom-32 right-6 z-50 flex flex-col-reverse items-end gap-3">
+      <div className="fixed bottom-3 right-6 z-50 flex flex-col-reverse items-end gap-3">
         <button
           type="button"
           aria-expanded={isOpen}
@@ -46,7 +46,6 @@ export default function WhatsAppButton() {
           </div>
         )}
       </div>
-      
     </>
-  )
+  );
 }

@@ -49,9 +49,9 @@ function Stars({ rating }: { rating: number }) {
 
 function ReviewSkeleton() {
   return (
-    <section className="py-24 bg-[#F8FAFC]">
+    <section className="py-15 bg-[#F8FAFC]">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-[360px_minmax(0,1fr)] gap-10 items-center">
+        <div className="grid lg:grid-cols-[200px_minmax(0,1fr)] gap-10 items-center">
 
           <div className="space-y-5 animate-pulse">
             <div className="h-10 w-36 bg-slate-200 rounded" />
@@ -145,7 +145,7 @@ export default function Testimonials() {
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Heading */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <span className="inline-block px-4 py-2 rounded-full bg-blue-50 text-[#0D6EFD] text-xs font-bold uppercase tracking-[0.18em] mb-4">
             What Our Clients Say
           </span>
@@ -161,10 +161,10 @@ export default function Testimonials() {
         </div>
 
         {/* Layout */}
-        <div className="grid lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] gap-8 lg:gap-12 items-stretch">
+        <div className="grid lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)] gap-8 lg:gap-12 items-stretch">
 
           {/* Left panel */}
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center min-h-[200px] md:min-h-[180px]">
 
             <div className="flex items-center gap-3 mb-6">
               <GoogleIcon className="w-10 h-10" />
@@ -210,16 +210,12 @@ export default function Testimonials() {
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }}
-              pagination={{
-                clickable: true,
-              }}
-              modules={[Pagination, Autoplay]}
-              className="review-slider h-full"
+              className="review-slider"
             >
               {testimonials.map((item) => (
                 <SwiperSlide key={item.id} className="!h-auto">
 
-                  <div className="relative h-full min-h-[360px] md:min-h-[390px] bg-white border border-slate-100 rounded-3xl p-7 md:p-10 lg:p-12 shadow-[0_20px_60px_-25px_rgba(15,23,42,0.14)] flex flex-col justify-between overflow-hidden">
+                  <div className="relative h-full min-h-[200px] md:min-h-[150px] bg-white border border-slate-100 rounded-3xl p-7 md:p-10 lg:p-12 shadow-[0_20px_60px_-25px_rgba(15,23,42,0.14)] flex flex-col justify-between overflow-hidden">
 
                     {/* Quote decoration */}
                     <div className="absolute right-7 top-4 text-[140px] font-serif leading-none text-blue-50 select-none pointer-events-none">
@@ -250,7 +246,7 @@ export default function Testimonials() {
                     </div>
 
                     {/* Author */}
-                    <div className="mt-10 pt-7 border-t border-slate-100 flex items-center gap-4 relative z-10">
+                    <div className="mt-5 pt-1 border-t border-slate-100 flex items-center gap-4 relative z-10">
 
                       {item.user_avatar ? (
                         <img
@@ -294,36 +290,7 @@ export default function Testimonials() {
             </Swiper>
 
             {/* Slider controls */}
-            <div className="flex items-center justify-between mt-6">
-
-              <div className="review-pagination" />
-
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => swiper?.slidePrev()}
-                  aria-label="Previous review"
-                  className="w-12 h-12 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-[#0D6EFD] hover:text-white hover:border-[#0D6EFD] shadow-sm transition-all duration-300 flex items-center justify-center"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
-                    <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => swiper?.slideNext()}
-                  aria-label="Next review"
-                  className="w-12 h-12 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-[#0D6EFD] hover:text-white hover:border-[#0D6EFD] shadow-sm transition-all duration-300 flex items-center justify-center"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
-                    <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-              </div>
-
-            </div>
-
+            
           </div>
         </div>
       </div>
