@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-const siteUrl = "https://aftechnologies.pk"
+const siteUrl = "https://www.aftechnologies.pk"
 const staticRoutes = ["", "/products", "/services", "/contact", "/quote"]
 
 export const dynamic = "force-dynamic"

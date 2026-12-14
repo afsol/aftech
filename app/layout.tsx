@@ -9,7 +9,7 @@ import WhatsAppButton from "@/components/layout/whatsapp-button"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aftechnologies.pk"),
+  metadataBase: new URL("https://www.aftechnologies.pk"),
   title: {
     default: "AF Technologies | CCTV, Security & Solar Solutions in Islamabad",
     template: "%s | AF Technologies",
@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     "Explore CCTV, security, networking and solar products and professional installation services from AF Technologies in Islamabad.",
   verification: {
     google: "e8R6VLpH2bT7Af9xN9Sz_V-6_KPjZosOox1pGNmtpCk",
+  },
+  alternates: {
+    canonical: "/",
   },
   icons: {
     icon: "/af-logo-12.png",
@@ -38,7 +41,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         {children}
-        <WhatsAppButton />
+        <WhatsAppButton />        
       </body>
     </html>
   )
