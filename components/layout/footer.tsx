@@ -32,16 +32,16 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Services</h3>
             <div className="space-y-2">
-              <Link href="/services" className="block text-gray-400 hover:text-white transition-colors">
+              <Link href="/services/1" className="block text-gray-400 hover:text-white transition-colors">
                 CCTV Installation
               </Link>
-              <Link href="/services" className="block text-gray-400 hover:text-white transition-colors">
-                Solar Systems
+              <Link href="/services/6" className="block text-gray-400 hover:text-white transition-colors">
+                Solar System
               </Link>
-              <Link href="/services" className="block text-gray-400 hover:text-white transition-colors">
+              <Link href="/contact" className="block text-gray-400 hover:text-white transition-colors">
                 Maintenance
               </Link>
-              <Link href="/services" className="block text-gray-400 hover:text-white transition-colors">
+              <Link href="/contact" className="block text-gray-400 hover:text-white transition-colors">
                 Consultation
               </Link>
             </div>
