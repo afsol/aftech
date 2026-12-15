@@ -111,11 +111,12 @@ export default function HomeServices() {
                 const image = service.image_url || service.image || "";
 
                 return (
-                  <a
-                    href="#"
+                  <Link
+                    href={`/services/${service.id}`}
                     key={service.id}
                     onMouseEnter={() => setHovered(service.id)}
                     onMouseLeave={() => setHovered(null)}
+                    aria-label={`View ${service.heading} service details`}
                     className={`
                       group relative block overflow-hidden
                       rounded-lg bg-gray-200 shadow-lg
@@ -154,7 +155,7 @@ export default function HomeServices() {
                         {service.tag_line}
                       </p>
                     </div>
-                  </a>
+                  </Link>
                 );
               })}
 
